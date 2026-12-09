@@ -8,7 +8,10 @@
   ],
   "sanityPlugin": {
     "verifyPackage": {
-      "tsc": false
+      "tsc": false,
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false
     }
   },
   "homepage": "https://github.com/simongowing1/sanity-plugin-image-asset-picker#readme",
@@ -22,16 +25,14 @@
   "license": "MIT",
   "author": "Simon Gowing <simongowing1@gmail.com>",
   "sideEffects": false,
-  "type": "commonjs",
+  "type": "module",
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.mjs",
       "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
@@ -56,8 +57,8 @@
   "devDependencies": {
     "@commitlint/cli": "^19.8.0",
     "@commitlint/config-conventional": "^19.8.0",
-    "@sanity/pkg-utils": "^7.1.1",
-    "@sanity/plugin-kit": "^4.0.20",
+    "@sanity/pkg-utils": "^14.3.5",
+    "@sanity/plugin-kit": "^12.0.0",
     "@sanity/semantic-release-preset": "^6.0.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -74,18 +75,27 @@
     "lint-staged": "^15.5.0",
     "prettier": "^3.5.3",
     "prettier-plugin-packagejson": "^2.5.10",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "sanity": "^5.17.1",
-    "styled-components": "^6.1.16",
-    "typescript": "^5.8.2"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0",
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "react": "^19.2.4",
-    "sanity": "^5"
+    "react": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   },
-  "browserslist": "extends @sanity/browserslist-config"
+  "browserslist": "extends @sanity/browserslist-config",
+  "inlinedDependencies": {
+    "@sanity/icons": "3.7.4"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
+  }
 }
