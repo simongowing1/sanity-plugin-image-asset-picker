@@ -3,9 +3,10 @@ import { defineConfig } from '@sanity/pkg-utils';
 export default defineConfig({
   dist: 'dist',
   tsconfig: 'tsconfig.dist.json',
+  sideEffects: false,
 
   // Remove this block to enable strict export validation
-  extract: {
+  tsdoc: {
     rules: {
       /**
        * "@deprecated as it's no longer needed since TypeScript 5.5 https://github.com/microsoft/TypeScript/issues/42873"
